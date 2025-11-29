@@ -1,0 +1,13 @@
+{
+  "name": "gengenai",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/export.test.js",
+    "run:experiment": "node scripts/run-experiment.js",
+    "new:experiment": "node scripts/create-experiment.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.41.2"
+  }
+}

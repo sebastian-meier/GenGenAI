@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GenGenAI · p5 Experiments</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "IBM Plex Mono", monospace, system-ui;
+      background: radial-gradient(circle at 20% 20%, #f9fafb, #eef1f6 35%, #e3e8f0);
+      color: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px 40px;
+    }
+    main {
+      width: min(1200px, 100%);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid #d8e0ec;
+      border-radius: 16px;
+      box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.08),
+        0 6px 20px rgba(15, 23, 42, 0.06);
+      padding: 20px 20px 28px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #475569;
+    }
+    #app {
+      position: relative;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #475569;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title">GenGenAI · p5 generative art</div>
+      <div class="meta">Press <strong>S</strong> to export PNG + SVG</div>
+    </header>
+    <div id="app"></div>
+    <div class="hint">Use <code>?experiment=&lt;name&gt;&version=&lt;version&gt;</code> to load a specific sketch. Default: wave-lines/v1.</div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/p5.js-svg@1.1.1"></script>
+  <script type="module">
+    const params = new URLSearchParams(window.location.search);
+    const experiment = params.get("experiment") || "wave-lines";
+    const version = params.get("version") || "v1";
+    const targetPath = `./code/${experiment}/${version}.js`;
+
+    import(targetPath).catch((err) => {
+      const message = `Failed to load experiment "${experiment}/${version}". Check the path at ${targetPath}.`;
+      console.error(message, err);
+      const app = document.getElementById("app");
+      app.innerHTML = `<div style="padding:12px;font-family:monospace;color:#b91c1c;">${message}</div>`;
+    });
+  </script>
+</body>
+</html>
